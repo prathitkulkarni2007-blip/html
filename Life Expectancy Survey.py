@@ -1,4 +1,3 @@
- # Import Libraries and dataset
  from google.colab import files
  uploaded = files.upload()
 
@@ -11,62 +10,29 @@
 
  data.head()
 
- # Checking null values 
- data.isnull().any()
+ grouped_df = data.groupby('continent').mean(numeric_only=True)
+ grouped_df = grouped_df.reset_index()
+ grouped_df
 
- #checking details of dataset
- data.info()
 
- # Countplot for feature Continent
- # Setting different themes
- sns.set_style('white')
- sns.countplot(x=data['continent'])
+ plots = sns.barplot(x=grouped_df['continent'], y=grouped_df['life_exp'], color='teal')
 
- sns.set_style('dark')
- sns.countplot(x=data['continent'])
+ plots = sns.barplot(x=grouped_df['continent'], y=grouped_df['life_exp'], color='teal')
 
- sns.set_style('whitegrid')
- sns.countplot(x=data['continent'])
+ for bar in plots.patches:
+   plots.annotate(format(bar.get_height(), '.2f'),
+                    (bar.get_x() + bar.get_width() / 2,
+                     bar.get_height()), ha='center', va='center',
+                    size=12, xytext=(0, 8),
+                    textcoords='offset points')
 
- sns.set_style('darkgrid')
- sns.countplot(x=data['continent'])
+   plt.xlabel("Continents", size=14)
 
- sns.set_style('ticks')
- sns.countplot(x=data['continent'])
+   # Setting the label for y-axis
+   plt.ylabel("Life Expectancy", size=14)
 
- # Despining
- sns.set_style('white')
- sns.countplot(x=data['continent'])
- sns.despine()
+   # Setting the title for the graph
+   plt.title("This is an annotated barplt")
 
- # Trying different palettes
- sns.set_style('whitegrid')
- sns.countplot(x=data['continent'], palette='winter')
-
- sns.set_style('whitegrid')
- sns.countplot(x=data['continent'], color='Purple')
-
- # Scaling figures
- sns.set_style('whitegrid')
- sns.set_context("paper")
- sns.countplot(x=data['continent'], color='Purple')
-
- sns.set_style('whitegrid')
- sns.set_context("notebook")
- sns.countplot(x=data['continent'], color='Purple')
- 
- sns.set_style('whitegrid')
- sns.set_style("talk")
- sns.countplot(x=data['continent'], color='Purple')
-
- sns.set_style('whitegrid')
- sns.set_context("poster")
- sns.countplot(x=data['continent'], color='Purple')
- plt.xticks(rotation=45)
-
- # Scaling font size of figure
- sns.set_style('whitegrid')
- sns.set_context("poster", font_scale=0.8)
- sns.countplot(x=data['continent'], color='Purple')
- plt.xticks(rotation=45)
- 
+   # Finally showing the plot
+   plt.show()
